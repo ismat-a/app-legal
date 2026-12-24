@@ -97,13 +97,13 @@
       <span class="t-tr">Son güncelleme: 24 Aralık 2026 · Yürürlük tarihi: 24 Aralık 2026</span><span class="t-en" hidden>Last updated: 24 December 2026 · Effective date: 24 December 2026</span>
     </p>
     <div class="langbar" role="tablist" aria-label="Dil / Language">
-      <button type="button" id="btn-tr" role="tab" aria-controls="tr" aria-selected="true">Türkçe</button>
-      <button type="button" id="btn-en" role="tab" aria-controls="en" aria-selected="false">English</button>
+      <button type="button" id="btn-tr" role="tab" aria-controls="panel-tr" aria-selected="true">Türkçe</button>
+      <button type="button" id="btn-en" role="tab" aria-controls="panel-en" aria-selected="false">English</button>
     </div>
   </header>
 
   <!-- ===================== TÜRKÇE ===================== -->
-  <section id="tr" role="tabpanel" aria-labelledby="btn-tr">
+  <section id="panel-tr" role="tabpanel" aria-labelledby="btn-tr">
 
     <div class="callout">
       <p><strong>Kısaca:</strong> Uygulamalarımız sizden hiçbir kişisel veri toplamaz, saklamaz veya üçüncü taraflarla paylaşmaz. Hesap oluşturmanız gerekmez, uygulama içinde reklam ağı veya analiz aracı kullanılmaz.</p>
@@ -169,7 +169,7 @@
   </section>
 
   <!-- ===================== ENGLISH ===================== -->
-  <section id="en" role="tabpanel" aria-labelledby="btn-en" hidden>
+  <section id="panel-en" role="tabpanel" aria-labelledby="btn-en" hidden>
 
     <div class="callout">
       <p><strong>In short:</strong> Our apps do not collect, store or share any personal data. No account is required, and no advertising networks or analytics tools are used inside the apps.</p>
@@ -237,9 +237,9 @@
 
 <script>
   (function () {
-    var tabs = { tr: document.getElementById('tr'), en: document.getElementById('en') };
+    var tabs = { tr: document.getElementById('panel-tr'), en: document.getElementById('panel-en') };
     var btns = { tr: document.getElementById('btn-tr'), en: document.getElementById('btn-en') };
-    function show(lang) {
+    function show(lang, updateHash) {
       Object.keys(tabs).forEach(function (k) {
         tabs[k].hidden = (k !== lang);
         btns[k].setAttribute('aria-selected', String(k === lang));
@@ -247,13 +247,13 @@
       Array.prototype.forEach.call(document.querySelectorAll('.t-tr'), function (el) { el.hidden = (lang !== 'tr'); });
       Array.prototype.forEach.call(document.querySelectorAll('.t-en'), function (el) { el.hidden = (lang !== 'en'); });
       document.documentElement.lang = lang;
-      try { history.replaceState(null, '', '#' + lang); } catch (e) {}
+      if (updateHash) { try { history.replaceState(null, '', '#' + lang); } catch (e) {} }
     }
     Object.keys(btns).forEach(function (k) {
-      btns[k].addEventListener('click', function () { show(k); });
+      btns[k].addEventListener('click', function () { show(k, true); });
     });
     var initial = (location.hash || '').replace('#', '');
-    show(initial === 'en' ? 'en' : 'tr');
+    show(initial === 'en' ? 'en' : 'tr', false);
   })();
 </script>
 </body>
