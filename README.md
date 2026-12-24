@@ -1,39 +1,61 @@
 # app-legal
 
-BabatSoft'un Google Play Store'da yayınladığı uygulamalar için gizlilik politikası sayfası (Türkçe + İngilizce).
+BabatSoft uygulamaları için gizlilik politikası sayfaları (Türkçe + İngilizce), GitHub Pages ile yayınlanır.
 
-- `index.html` — tek dosyalık, mobil uyumlu, dil seçmeli gizlilik politikası sayfası. Geliştirici adı ve iletişim e-postası doldurulmuş durumda, sayfa yayına hazır.
-- `privacy.html` — `index.html`'e yönlendirir; daha önce bu adresi paylaştıysanız o da çalışmaya devam eder.
+**Yayındaki adres:** https://ismat-a.github.io/app-legal/
 
-## 1. GitHub Pages ile yayınlama
+## Depo yapısı
 
-1. GitHub'da depo sayfasına gidin → **Settings** → **Pages**.
-2. **Source** olarak `Deploy from a branch` seçin.
-3. **Branch**: politikanın bulunduğu dal (ör. `main`), klasör `/ (root)` → **Save**.
-4. Birkaç dakika sonra sayfa şu adreste yayına girer:
+```
+app-legal/
+├── index.html          → genel politika: veri toplamayan tüm BabatSoft uygulamaları
+├── privacy.html        → index.html'e yönlendirir (eski adres)
+├── style.css           → tüm sayfaların ortak tasarımı
+├── lang.js             → Türkçe/İngilizce geçişi
+├── sablon/index.html   → yeni uygulama sayfası için şablon (yayınlanmaz, kopyalanır)
+├── yeni-uygulama.sh    → şablondan uygulama sayfası üreten script
+└── <uygulama>/index.html → uygulamaya özel politikalar (ihtiyaç oldukça eklenir)
+```
 
-   ```
-   https://ismat-a.github.io/app-legal/
-   ```
+## Hangi uygulama hangi sayfayı kullanmalı?
 
-   `https://ismat-a.github.io/app-legal/privacy.html` adresi de aynı sayfaya yönlendirir.
+| Uygulama… | Kullanılacak URL |
+| --- | --- |
+| Hiçbir veri toplamıyor, SDK kullanmıyor | `https://ismat-a.github.io/app-legal/` (genel sayfa) |
+| AdMob, Firebase, hesap veya sunucu kullanıyor | Kendi sayfası: `https://ismat-a.github.io/app-legal/<klasor>/` |
 
-Sayfa açılışta Türkçe gelir; `#en` eklenirse (`https://ismat-a.github.io/app-legal/#en`) doğrudan İngilizce açılır.
+Genel sayfa, "kendi ayrı politikası olmayan uygulamalar" diyerek kendini sınırlar; bu yüzden iki yöntem bir arada sorunsuz çalışır.
 
-## 2. Play Console'a ekleme
+## Yeni uygulama için sayfa oluşturma
 
-**Play Console** → ilgili uygulama → **Policy and programs** → **App content** → **Privacy policy** → yukarıdaki URL'yi yapıştırın → **Save**.
+```bash
+./yeni-uygulama.sh sudoku "Sudoku Ustası" com.babatsoft.sudoku
+```
 
-Metin "BabatSoft tarafından Google Play'de yayınlanan tüm uygulamalar" için yazıldığından **aynı URL'yi bütün uygulamalarınızda kullanabilirsiniz**; yeni uygulama yayınladığınızda sayfayı güncellemeniz gerekmez.
+Script `sudoku/index.html` dosyasını oluşturur; uygulama adını, paket adını ve tarihleri otomatik doldurur. Sonra o dosyayı açıp:
 
-## 3. İsteğe bağlı düzenlemeler
+1. Kullanmadığınız **MODÜL** bloklarını silin, kullanacaklarınızın yorum işaretlerini (`<!--` … `-->`) kaldırın. Modüller: veri toplanmıyor / veri toplanıyor, üçüncü taraf yok / AdMob / Firebase.
+2. "Kısaca" özetini, izinler listesini ve kalan `[KÖŞELİ PARANTEZ]` alanlarını doldurun.
+3. Commit'leyip push edin; sayfa 1–2 dakika içinde yayına girer.
+4. Play Console → **App content** → **Privacy policy** alanına yeni adresi yazın.
 
-- **Uygulamaları tek tek listelemek:** `index.html` içinde 1. bölümdeki yorum satırlarını (`<!-- ... -->`) kaldırıp uygulama adı ve paket adını yazın.
-- **İzinler:** Uygulamalarınız kamera, depolama gibi izinler istiyorsa 5. bölüme izin adlarını ve ne için kullanıldığını eklemek, Play incelemesinde işinizi kolaylaştırır.
-- **Tarih:** Metinde ve altbilgide geçen tarihler (24 Aralık 2026) değişiklik yaptığınızda güncellenmelidir.
+Şablonu elle kopyalamak da olur: `cp -r sablon sudoku` deyip içindeki yer tutucuları doldurun ve `<meta name="robots" content="noindex">` satırını silin.
 
-## 4. Önemli
+## Data safety formuyla tutarlılık
 
-Bu politika **hiçbir veri toplamayan** uygulamalar için yazılmıştır. İleride reklam (AdMob), analitik (Firebase/Crashlytics), kullanıcı hesabı veya sunucu tarafı bir özellik eklerseniz hem bu metni hem de Play Console'daki **Data safety** formunu güncellemeniz gerekir — iki beyan birbiriyle çelişirse uygulama reddedilir.
+Play Console'daki **Data safety** formu ile politika metni birbirini tutmak zorundadır; en sık ret sebebi budur.
 
-Bu metin hukuki danışmanlık değildir; ticari bir yayında bir avukata kontrol ettirmeniz önerilir.
+| Uygulamada… | Politikada | Data safety'de |
+| --- | --- | --- |
+| Hiçbir şey yok | "veri toplanmıyor" modülü | No data collected |
+| AdMob | AdMob modülü | Device or other IDs → Advertising ID, "Advertising or marketing" amacı |
+| Firebase Analytics / Crashlytics | Firebase modülü | App info and performance → Crash logs, Diagnostics |
+| Hesap / giriş | "veri toplanıyor" modülü | Personal info → Email address, Name |
+
+## GitHub Pages ayarı
+
+Settings → Pages → Source: `Deploy from a branch`, Branch: `main` / `(root)`. `.nojekyll` dosyası Jekyll işlemesini kapatır, dosyalar olduğu gibi sunulur.
+
+## Not
+
+Bu metinler hukuki danışmanlık değildir; ticari bir yayında bir avukata kontrol ettirmeniz önerilir.
