@@ -3,6 +3,7 @@
 BabatSoft'un Google Play Store'da yayınladığı uygulamalar için gizlilik politikası sayfası (Türkçe + İngilizce).
 
 - `index.html` — tek dosyalık, mobil uyumlu, dil seçmeli gizlilik politikası sayfası. Geliştirici adı ve iletişim e-postası doldurulmuş durumda, sayfa yayına hazır.
+- `privacy.html` — `index.html`'e yönlendirir; daha önce bu adresi paylaştıysanız o da çalışmaya devam eder.
 
 ## 1. GitHub Pages ile yayınlama
 
@@ -14,6 +15,8 @@ BabatSoft'un Google Play Store'da yayınladığı uygulamalar için gizlilik pol
    ```
    https://ismat-a.github.io/app-legal/
    ```
+
+   `https://ismat-a.github.io/app-legal/privacy.html` adresi de aynı sayfaya yönlendirir.
 
 Sayfa açılışta Türkçe gelir; `#en` eklenirse (`https://ismat-a.github.io/app-legal/#en`) doğrudan İngilizce açılır.
 
